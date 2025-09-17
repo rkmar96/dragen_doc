@@ -1,0 +1,227 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Input QC and Preprocessing &mdash; DRAGEN DNA Documentation 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Preparing Your Data &amp; References" href="preparing_data.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            DRAGEN DNA Documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Getting Started with DRAGEN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preparing_data.html">Preparing Your Data &amp; References</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Input QC and Preprocessing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#raw-fastq-quality-control">Raw FASTQ Quality Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#preprocessing-and-trimming">Preprocessing and Trimming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#recommended-qc-thresholds">Recommended QC Thresholds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#alignment-quality-control">Alignment Quality Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#coverage-evaluation">Coverage Evaluation</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">DRAGEN DNA Documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Input QC and Preprocessing</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/input_qc.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="input-qc-and-preprocessing">
+<h1>Input QC and Preprocessing<a class="headerlink" href="#input-qc-and-preprocessing" title="Link to this heading"></a></h1>
+<p>The DRAGEN DNA Pipeline integrates input validation, read preprocessing, and
+comprehensive quality control (QC) reporting. These steps ensure that sequencing
+data meets minimum quality thresholds and is suitable for downstream variant calling.</p>
+<section id="raw-fastq-quality-control">
+<h2>Raw FASTQ Quality Control<a class="headerlink" href="#raw-fastq-quality-control" title="Link to this heading"></a></h2>
+<p>Raw FASTQ files are assessed using the <strong>DRAGEN FastQC module</strong>, automatically
+executed during map/align runs. Results are stored in
+<code class="docutils literal notranslate"><span class="pre">&lt;PREFIX&gt;.fastqc_metrics.csv</span></code>.</p>
+<p><strong>Reported metrics include:</strong></p>
+<ul class="simple">
+<li><p>Per-base Phred quality profiles</p></li>
+<li><p>Read-level mean quality distributions</p></li>
+<li><p>Base composition by cycle (A, C, G, T, N)</p></li>
+<li><p>GC content and GC bias</p></li>
+<li><p>Overrepresented sequences and adapter content</p></li>
+<li><p>Read length histograms</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To run QC without alignment, use <code class="docutils literal notranslate"><span class="pre">--fastqc-only=true</span></code> for a faster
+standalone check.</p>
+</div>
+</section>
+<section id="preprocessing-and-trimming">
+<h2>Preprocessing and Trimming<a class="headerlink" href="#preprocessing-and-trimming" title="Link to this heading"></a></h2>
+<p>DRAGEN supports hardware-accelerated trimming to remove artifacts and low-quality
+bases. Both hard trimming (bases physically removed) and soft trimming (bases ignored
+for alignment but retained in BAM) are available.</p>
+<p><strong>Trimming options:</strong></p>
+<ul class="simple">
+<li><p>Fixed-length trimming (5′ end)</p></li>
+<li><p>Poly-G trimming (enabled by default for two-channel chemistry)</p></li>
+<li><p>Quality-based trimming (<code class="docutils literal notranslate"><span class="pre">--trim-min-quality</span></code>)</p></li>
+<li><p>Adapter trimming (with <code class="docutils literal notranslate"><span class="pre">--trim-adapter-read1</span></code>, <code class="docutils literal notranslate"><span class="pre">--trim-adapter-read2</span></code>)</p></li>
+<li><p>Ambiguous base trimming (terminal Ns)</p></li>
+<li><p>Minimum/maximum length filtering</p></li>
+</ul>
+<p>Outputs are summarized in <code class="docutils literal notranslate"><span class="pre">&lt;PREFIX&gt;.trimmer_metrics.csv</span></code>:</p>
+<ul class="simple">
+<li><p>Total reads and bases before/after trimming</p></li>
+<li><p>Average bases trimmed per read</p></li>
+<li><p>Reads discarded below minimum length</p></li>
+<li><p>Residual Poly-G and adapter rates</p></li>
+<li><p>Breakdown by trimming strategy</p></li>
+</ul>
+</section>
+<section id="recommended-qc-thresholds">
+<h2>Recommended QC Thresholds<a class="headerlink" href="#recommended-qc-thresholds" title="Link to this heading"></a></h2>
+<p>These thresholds serve as practical gates before proceeding to variant calling:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Metric</p></th>
+<th class="head"><p>Recommended Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>% Bases ≥ Q30</p></td>
+<td><p>≥ 85%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean Read Length</p></td>
+<td><p>100–150 bp</p></td>
+</tr>
+<tr class="row-even"><td><p>Adapter Content</p></td>
+<td><p>&lt; 5%</p></td>
+</tr>
+<tr class="row-odd"><td><p>GC Content (human)</p></td>
+<td><p>40–45%</p></td>
+</tr>
+<tr class="row-even"><td><p>Duplication Rate</p></td>
+<td><p>&lt; 20%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Post-trim Min Length</p></td>
+<td><p>≥ 35 bp</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="alignment-quality-control">
+<h2>Alignment Quality Control<a class="headerlink" href="#alignment-quality-control" title="Link to this heading"></a></h2>
+<p>Once reads are aligned, DRAGEN generates <code class="docutils literal notranslate"><span class="pre">mapping_metrics.csv</span></code> to summarize
+mapping accuracy and artifact detection.</p>
+<p><strong>Metrics include:</strong></p>
+<ul class="simple">
+<li><p>Total, mapped, and unmapped reads</p></li>
+<li><p>Properly paired read percentage</p></li>
+<li><p>PCR duplicate rate</p></li>
+<li><p>Q30 base percentages post-alignment</p></li>
+<li><p>Indel and soft-clipping frequencies</p></li>
+<li><p>MAPQ score distribution</p></li>
+<li><p>Contamination estimates (optional via reference VCF)</p></li>
+</ul>
+</section>
+<section id="coverage-evaluation">
+<h2>Coverage Evaluation<a class="headerlink" href="#coverage-evaluation" title="Link to this heading"></a></h2>
+<p>Coverage and uniformity are key indicators of sequencing completeness and
+bias. DRAGEN produces:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">wgs_coverage_metrics.csv</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wgs_hist.csv</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wgs_overall_mean_cov.csv</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gc_metrics.csv</span></code></p></li>
+</ul>
+<p><strong>Coverage metrics include:</strong></p>
+<ul class="simple">
+<li><p>Average genome-wide coverage</p></li>
+<li><p>Coverage uniformity across targets</p></li>
+<li><p>% genome covered at ≥ 10x</p></li>
+<li><p>Chromosome-specific coverage (autosomes, chrX, chrY, MT)</p></li>
+<li><p>GC bias and dropout in extreme GC regions</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="preparing_data.html" class="btn btn-neutral float-left" title="Preparing Your Data &amp; References" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Ravi Kumar.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

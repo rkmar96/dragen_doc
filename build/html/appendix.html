@@ -1,0 +1,189 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appendix &amp; References &mdash; DRAGEN DNA Documentation 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Troubleshooting &amp; Best Practices" href="troubleshooting.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            DRAGEN DNA Documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Getting Started with DRAGEN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preparing_data.html">Preparing Your Data &amp; References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input_qc.html">Input QC and Preprocessing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mapping.html">Read Alignment &amp; Mapping Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="variant_discovery.html">Variant Discovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting &amp; Best Practices</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Appendix &amp; References</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#glossary-of-key-terms">Glossary of Key Terms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#references-documentation">References &amp; Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#example-command-line-snippets">Example Command-Line Snippets</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">DRAGEN DNA Documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Appendix &amp; References</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/appendix.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="appendix-references">
+<h1>Appendix &amp; References<a class="headerlink" href="#appendix-references" title="Link to this heading"></a></h1>
+<section id="glossary-of-key-terms">
+<h2>Glossary of Key Terms<a class="headerlink" href="#glossary-of-key-terms" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>ALT contigs</strong>
+Alternate sequences in the reference genome representing haplotype diversity
+in highly polymorphic regions.</p></li>
+<li><p><strong>Decoy contigs</strong>
+Additional reference sequences used to absorb multi-mapping reads and reduce
+false-positive variant calls.</p></li>
+<li><p><strong>Hash table</strong>
+DRAGEN’s prebuilt reference index, enabling FPGA-accelerated seed lookups for
+rapid alignment.</p></li>
+<li><p><strong>GVCF (Genomic VCF)</strong>
+A variant file format containing both variant calls and reference confidence
+blocks across the genome.</p></li>
+<li><p><strong>UMI (Unique Molecular Identifier)</strong>
+Short DNA barcode used to distinguish true duplicates from PCR artifacts.</p></li>
+<li><p><strong>VAF (Variant Allele Frequency)</strong>
+Proportion of sequencing reads supporting the variant allele at a given
+position.</p></li>
+</ul>
+</section>
+<section id="references-documentation">
+<h2>References &amp; Documentation<a class="headerlink" href="#references-documentation" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Illumina DRAGEN Bio-IT Platform Support:
+<a class="reference external" href="https://support.illumina.com/sequencing/sequencing_software/dragen-bio-it-platform.html">https://support.illumina.com/sequencing/sequencing_software/dragen-bio-it-platform.html</a></p></li>
+<li><p>Illumina DRAGEN DNA Pipeline User Guide (v3.8):
+<a class="reference external" href="https://support.illumina.com/content/dam/illumina-support/documents/documentation/software_documentation/dragen-bio-it-platform/">https://support.illumina.com/content/dam/illumina-support/documents/documentation/software_documentation/dragen-bio-it-platform/</a></p></li>
+<li><p>DRAGEN Release Notes:
+<a class="reference external" href="https://support.illumina.com/sequencing/sequencing_software/dragen-bio-it-platform/release-notes.html">https://support.illumina.com/sequencing/sequencing_software/dragen-bio-it-platform/release-notes.html</a></p></li>
+</ul>
+</section>
+<section id="example-command-line-snippets">
+<h2>Example Command-Line Snippets<a class="headerlink" href="#example-command-line-snippets" title="Link to this heading"></a></h2>
+<p><strong>Basic FASTQ alignment and variant calling:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dragen<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ref-dir<span class="w"> </span>/data/hg38_alt_hash_table<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--fastq-list<span class="w"> </span>sample_fastq.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-dir<span class="w"> </span>./results<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-file-prefix<span class="w"> </span>sample1
+</pre></div>
+</div>
+<p><strong>Exome sequencing with BED target regions:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dragen<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ref-dir<span class="w"> </span>/data/hg38_alt_hash_table<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--fastq-list<span class="w"> </span>exome_fastq.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--vc-target-bed<span class="w"> </span>exome_targets.bed<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-dir<span class="w"> </span>./exome_results<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-file-prefix<span class="w"> </span>exome1
+</pre></div>
+</div>
+<p><strong>Somatic tumor/normal analysis:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dragen<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ref-dir<span class="w"> </span>/data/hg38_alt_hash_table<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tumor-fastq-list<span class="w"> </span>tumor.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--normal-fastq-list<span class="w"> </span>normal.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--enable-somatic<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-dir<span class="w"> </span>./somatic_results<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-file-prefix<span class="w"> </span>sampleTN
+</pre></div>
+</div>
+<p><strong>Standalone QC run:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dragen<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--fastq-list<span class="w"> </span>sample_fastq.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--fastqc-only<span class="w"> </span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-dir<span class="w"> </span>./qc_only<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-file-prefix<span class="w"> </span>sample_qc
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="troubleshooting.html" class="btn btn-neutral float-left" title="Troubleshooting &amp; Best Practices" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Ravi Kumar.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

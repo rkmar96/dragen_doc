@@ -1,0 +1,163 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Troubleshooting &amp; Best Practices &mdash; DRAGEN DNA Documentation 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Variant Discovery" href="variant_discovery.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            DRAGEN DNA Documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Getting Started with DRAGEN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preparing_data.html">Preparing Your Data &amp; References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input_qc.html">Input QC and Preprocessing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mapping.html">Read Alignment &amp; Mapping Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="variant_discovery.html">Variant Discovery</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Troubleshooting &amp; Best Practices</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#common-pitfalls">Common Pitfalls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#understanding-logs-and-exit-codes">Understanding Logs and Exit Codes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#detecting-decoding-errors-hash-table-issues">Detecting Decoding Errors &amp; Hash Table Issues</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">DRAGEN DNA Documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Troubleshooting &amp; Best Practices</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/troubleshooting.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="troubleshooting-best-practices">
+<h1>Troubleshooting &amp; Best Practices<a class="headerlink" href="#troubleshooting-best-practices" title="Link to this heading"></a></h1>
+<p>This section highlights common issues encountered when running the DRAGEN DNA
+Pipeline and provides guidance on interpreting logs, diagnosing errors, and
+optimizing pipeline performance.</p>
+<section id="common-pitfalls">
+<h2>Common Pitfalls<a class="headerlink" href="#common-pitfalls" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Poor alignment rates</strong>
+- Reads may not align if the wrong reference genome build is used.
+- Check for adapter contamination or poor-quality base calls in FASTQ.
+- Ensure correct handling of paired-end vs single-end inputs.</p></li>
+<li><p><strong>Mismatched reference</strong>
+- Input BAM/FASTQ must match the reference genome (e.g., GRCh38 vs hg19).
+- ALT-aware and decoy-aware references should be used for complex regions.
+- Verify that hash tables correspond to the intended FASTA reference.</p></li>
+<li><p><strong>Low coverage or uneven depth</strong>
+- May result from poor library prep or under-sequencing.
+- Evaluate coverage metrics in <code class="docutils literal notranslate"><span class="pre">wgs_coverage_metrics.csv</span></code>.
+- Check for GC dropout or capture inefficiency in WES/panel assays.</p></li>
+</ul>
+</section>
+<section id="understanding-logs-and-exit-codes">
+<h2>Understanding Logs and Exit Codes<a class="headerlink" href="#understanding-logs-and-exit-codes" title="Link to this heading"></a></h2>
+<p>DRAGEN produces detailed logs for each run, with both runtime messages and
+summary reports.</p>
+<ul class="simple">
+<li><p><strong>Run logs</strong> report command-line arguments, resource usage, and module status.</p></li>
+<li><p><strong>Exit codes</strong> indicate run completion:
+- <code class="docutils literal notranslate"><span class="pre">0</span></code> — Successful run
+- <code class="docutils literal notranslate"><span class="pre">1</span></code> — General error (check logs for details)
+- <code class="docutils literal notranslate"><span class="pre">2</span></code> — Input file or reference issue (e.g., missing FASTQ/BAM, invalid hash table)
+- <code class="docutils literal notranslate"><span class="pre">3</span></code> — Hardware or license problem</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--enable-logging=true</span></code> for expanded logs including timing breakdowns.</p>
+</div>
+</section>
+<section id="detecting-decoding-errors-hash-table-issues">
+<h2>Detecting Decoding Errors &amp; Hash Table Issues<a class="headerlink" href="#detecting-decoding-errors-hash-table-issues" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Decoding errors</strong>
+- Typically caused by corrupted FASTQ/BAM or incomplete BCL-to-FASTQ conversion.
+- Look for warnings in FastQC reports (unexpected symbols, truncated reads).
+- Verify file integrity with checksums be</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="variant_discovery.html" class="btn btn-neutral float-left" title="Variant Discovery" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Ravi Kumar.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

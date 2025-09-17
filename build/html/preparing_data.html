@@ -1,0 +1,201 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preparing Your Data &amp; References &mdash; DRAGEN DNA Documentation 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Getting Started with DRAGEN" href="introduction.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            DRAGEN DNA Documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Getting Started with DRAGEN</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Preparing Your Data &amp; References</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#supported-input-types">Supported Input Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#paired-end-vs-single-end">Paired-End vs Single-End</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reference-genome-setup">Reference Genome Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#wgs-wes-and-custom-panels">WGS, WES, and Custom Panels</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">DRAGEN DNA Documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Preparing Your Data &amp; References</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/preparing_data.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="preparing-your-data-references">
+<h1>Preparing Your Data &amp; References<a class="headerlink" href="#preparing-your-data-references" title="Link to this heading"></a></h1>
+<p>The DRAGEN DNA Pipeline supports multiple sequencing data formats and reference
+genome configurations, enabling flexibility across WGS, WES, and targeted panel
+applications. Proper preparation of input files and references is essential to
+achieve accurate mapping, alignment, and variant calling.</p>
+<section id="supported-input-types">
+<h2>Supported Input Types<a class="headerlink" href="#supported-input-types" title="Link to this heading"></a></h2>
+<p>The following input formats are accepted:</p>
+<ul class="simple">
+<li><p><strong>FASTQ</strong>: Raw sequencing reads (uncompressed, gzip/bgzip, or ORA-compressed).</p></li>
+<li><p><strong>BAM/CRAM</strong>: Aligned or unaligned reads. Existing alignments are ignored;
+DRAGEN realigns input data.</p></li>
+<li><p><strong>VCF/gVCF</strong>: For downstream annotation, filtering, or joint calling.</p></li>
+<li><p><strong>BCL (via cBCL)</strong>: Native Illumina sequencing output converted with cBCL.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When using BAM/CRAM as input:</p>
+<ul class="simple">
+<li><p>Files must be sorted and include correct pairing information.</p></li>
+<li><p>Sample metadata such as <code class="docutils literal notranslate"><span class="pre">RGID</span></code> and <code class="docutils literal notranslate"><span class="pre">RGSM</span></code> must be provided at run time.</p></li>
+</ul>
+</div>
+</section>
+<section id="paired-end-vs-single-end">
+<h2>Paired-End vs Single-End<a class="headerlink" href="#paired-end-vs-single-end" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Paired-End Reads</strong></p>
+<ul>
+<li><p>Input can be supplied as two FASTQ files (R1/R2) or a single interleaved FASTQ.</p></li>
+<li><p>DRAGEN aligns ends independently, then evaluates insert size and orientation
+to select proper pairs.</p></li>
+<li><p>Automatic insert-size detection is enabled by default; users may override
+with mean/SD parameters.</p></li>
+</ul>
+</li>
+<li><p><strong>Single-End Reads</strong></p>
+<ul>
+<li><p>Fully supported, though certain workflows (e.g., UMI-based analysis) require paired-end data.</p></li>
+<li><p>For single FASTQ input, DRAGEN requires a single library ID (<code class="docutils literal notranslate"><span class="pre">--RGID</span></code>),
+since library separation cannot be inferred automatically.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="reference-genome-setup">
+<h2>Reference Genome Setup<a class="headerlink" href="#reference-genome-setup" title="Link to this heading"></a></h2>
+<p>DRAGEN uses FPGA-accelerated <strong>hash tables</strong> derived from reference FASTA files.
+These must be built in advance with the <code class="docutils literal notranslate"><span class="pre">--build-hash-table</span></code> command or
+downloaded from Illumina.</p>
+<p>Key considerations:</p>
+<ul class="simple">
+<li><p><strong>ALT contigs</strong>: For GRCh38 and hg19, ALT-aware liftover hash tables are
+required for proper variant calling in complex regions.</p></li>
+<li><p><strong>Decoy sequences</strong>: Optional contigs (e.g., hs37d5) reduce false positives
+in repetitive regions. Enabled with <code class="docutils literal notranslate"><span class="pre">--vc-enable-decoy-contigs</span></code>.</p></li>
+<li><p><strong>Custom references</strong>: Users can build hash tables from any FASTA, with
+configurable seed length and memory parameters. Once loaded, references
+remain resident in memory until reboot, enabling faster re-runs.</p></li>
+</ul>
+</section>
+<section id="wgs-wes-and-custom-panels">
+<h2>WGS, WES, and Custom Panels<a class="headerlink" href="#wgs-wes-and-custom-panels" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Whole Genome Sequencing (WGS)</strong></p>
+<ul>
+<li><p>Requires full genome hash table (GRCh38, hg19, or hs37d5).</p></li>
+<li><p>Coverage supported up to 300x.</p></li>
+<li><p>Prebuilt noise BED files are available for germline WGS.</p></li>
+</ul>
+</li>
+<li><p><strong>Whole Exome Sequencing (WES)</strong></p>
+<ul>
+<li><p>Requires a BED file specifying capture targets (<code class="docutils literal notranslate"><span class="pre">--vc-target-bed</span></code>).</p></li>
+<li><p>Illumina provides optimized exome BEDs with systematic noise profiles
+(e.g., TruSeq, IDT).</p></li>
+</ul>
+</li>
+<li><p><strong>Targeted Panels &amp; Amplicons</strong></p>
+<ul>
+<li><p>Custom BED files required (<code class="docutils literal notranslate"><span class="pre">--amplicon-target-bed</span></code> or <code class="docutils literal notranslate"><span class="pre">--vc-target-bed</span></code>).</p></li>
+<li><p>Primer sequences are soft-clipped during alignment to avoid false positives.</p></li>
+<li><p>Duplicate marking is disabled by default in amplicon workflows due to
+limited fragment start sites.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="introduction.html" class="btn btn-neutral float-left" title="Getting Started with DRAGEN" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Ravi Kumar.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
